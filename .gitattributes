@@ -1,0 +1,12 @@
+# Normalise line endings across platforms
+* text=auto
+
+# Generated / binary files
+*.db binary
+*.db-journal binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.ico binary

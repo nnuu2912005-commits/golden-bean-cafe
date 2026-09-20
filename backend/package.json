@@ -1,0 +1,51 @@
+{
+  "name": "coffee-shop-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for the Coffee Shop website — Express + Prisma (PostgreSQL / SQLite)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:local": "prisma migrate dev --schema prisma/sqlite/schema.prisma",
+    "db:seed": "prisma db seed",
+    "db:seed:local": "prisma db seed --schema prisma/sqlite/schema.prisma",
+    "db:studio": "prisma studio",
+    "db:studio:local": "prisma studio --schema prisma/sqlite/schema.prisma",
+    "lint": "eslint src tests prisma/seed.js",
+    "lint:fix": "eslint --fix src tests prisma/seed.js",
+    "format": "prettier --write src prisma/seed.js tests ../frontend ../README.md ../docs ../docker-compose.yml",
+    "format:check": "prettier --check src prisma/seed.js tests ../frontend ../README.md ../docs ../docker-compose.yml",
+    "test": "vitest run"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.3.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.12.0",
+    "nodemon": "^3.1.7",
+    "prettier": "^3.9.8",
+    "prisma": "^6.3.1",
+    "supertest": "^7.2.2",
+    "vitest": "^3.2.7"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu — Golden Bean Café</title>
+    <meta
+      name="description"
+      content="Our live menu — espresso drinks, brewed coffee, cold drinks, teas and pastries."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-cup" aria-hidden="true">☕</span>
+          <span class="brand-name">Golden Bean</span>
+        </a>
+        <button
+          class="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="site-nav" id="site-nav">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link active" href="menu.html">Menu</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <div class="section-head centered">
+            <p class="section-label">Live from the kitchen</p>
+            <h2>Today's menu</h2>
+            <p>
+              Fetched straight from our API — if the barista updates it, so does
+              this page.
+            </p>
+          </div>
+
+          <div
+            class="chips"
+            id="category-chips"
+            role="tablist"
+            aria-label="Menu categories"
+          ></div>
+
+          <div class="menu-status" id="menu-status">Loading menu…</div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>Golden Bean Café</h4>
+            <p>Warm coffee, warm corners, and conversation since 2016.</p>
+          </div>
+          <div>
+            <h4>Find us</h4>
+            <ul>
+              <li>12 Roasters Lane, Old Town</li>
+              <li>hello@goldenbean.cafe</li>
+              <li>+1 (555) 013-3388</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Hours</h4>
+            <ul>
+              <li>Mon – Fri · 7:00 – 19:00</li>
+              <li>Sat – Sun · 8:00 – 20:00</li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-bottom">
+          © 2026 Golden Bean Café. Crafted with ☕ and care.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/menu.js"></script>
+  </body>
+</html>

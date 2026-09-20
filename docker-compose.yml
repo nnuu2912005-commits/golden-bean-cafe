@@ -1,0 +1,24 @@
+# PostgreSQL for the Coffee Shop (production target).
+# Optional — only needed if you are not using the local SQLite variant.
+# Start with:  docker compose up -d db
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: coffee-shop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: coffee
+      POSTGRES_PASSWORD: coffee
+      POSTGRES_DB: coffee_shop
+    ports:
+      - "5432:5432"
+    volumes:
+      - coffee_shop_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coffee -d coffee_shop"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  coffee_shop_pgdata:

@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+dist/
+build/
+package-lock.json
+prisma/sqlite/migrations/
+prisma/migrations/
+prisma/sqlite/*.db
+prisma/sqlite/*.db-journal
+*.log

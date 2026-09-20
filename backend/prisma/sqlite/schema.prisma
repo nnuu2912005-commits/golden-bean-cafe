@@ -1,0 +1,103 @@
+// ===========================================================================
+// Coffee Shop — Database Schema (SQLite variant for LOCAL DEV / TESTING)
+//
+// Same logical model as prisma/schema.prisma, adapted because SQLite has no
+// native Prisma enum support and no @db.Uuid type. OrderStatus is a String
+// here, validated by the API layer (src/validators/orders.validators.js).
+//
+// Kept in its own folder so its migrations don't collide with the Postgres
+// ones (prisma/<schema-dir>/migrations). Use it with:
+//
+//   npm run db:migrate:local
+//   npm run db:seed:local
+//   npm run db:studio:local
+// ===========================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Models (see prisma/schema.prisma for the rationale behind each field/index)
+// ---------------------------------------------------------------------------
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Decimal
+  imageUrl    String?  @map("image_url")
+  isAvailable Boolean  @default(true) @map("is_available")
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+  @@index([isAvailable])
+  @@index([name])
+  @@map("products")
+}
+
+model Order {
+  id           String   @id @default(uuid())
+  customerName String   @map("customer_name")
+  status       String   @default("PENDING") // PENDING|CONFIRMED|PREPARING|READY|COMPLETED|CANCELLED
+  totalPrice   Decimal  @default(0) @map("total_price")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  items OrderItem[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String  @map("order_id")
+  productId String?
+  quantity  Int
+  price     Decimal // unit price snapshot
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("contact_messages")
+}

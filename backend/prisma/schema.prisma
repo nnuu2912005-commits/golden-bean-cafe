@@ -1,0 +1,143 @@
+// ===========================================================================
+// Coffee Shop — Database Schema
+// Provider: PostgreSQL (production). This is the canonical schema.
+//
+// Local dev without Postgres? Use the SQLite variant instead and point every
+// Prisma command at it with --schema prisma/schema.sqlite.prisma
+// (see README for exact commands).
+// ===========================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+/// Lifecycle of an order, driven by the bar. DB-level enum keeps bad
+/// statuses from ever reaching the table.
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+// ---------------------------------------------------------------------------
+// Models
+// ---------------------------------------------------------------------------
+
+/// Menu grouping. One category can hold many products.
+model Category {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @unique // human label, e.g. "Espresso Drinks"
+  slug        String    @unique // url-safe key, e.g. "espresso-drinks"
+  description String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  products Product[]
+
+  @@map("categories")
+}
+
+/// A single item listed on the menu.
+model Product {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  description String?
+  /// Money is always stored as DECIMAL(10,2) — never float.
+  price       Decimal  @db.Decimal(10, 2)
+  imageUrl    String?  @map("image_url")
+  /// true = shown on the menu; used to hide an item without deleting it.
+  isAvailable Boolean  @default(true) @map("is_available")
+
+  /// Optional category. Deleting a category keeps the product but leaves it
+  /// uncategorised (SetNull) instead of cascade-deleting products.
+  categoryId String?   @map("category_id") @db.Uuid
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  orderItems OrderItem[]
+
+  @@index([categoryId]) // menu listings filtered by category
+  @@index([isAvailable]) // menu listings filtered by availability
+  @@index([name]) // product search
+  @@map("products")
+}
+
+/// A customer order. Total is denormalised (computed at creation) so list
+/// queries never have to aggregate order_items on every call.
+model Order {
+  id           String      @id @default(uuid()) @db.Uuid
+  customerName String      @map("customer_name")
+  status       OrderStatus @default(PENDING)
+  totalPrice   Decimal     @default(0) @db.Decimal(10, 2) @map("total_price")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  items OrderItem[]
+
+  @@index([status]) // dashboard "orders by status" queries
+  @@index([createdAt]) // "recent orders" queries (booking/receipts)
+  @@map("orders")
+}
+
+/// Line item of an order.
+///
+/// `price` is a SNAPSHOT of the product price at ordering time — later menu
+/// price changes must never rewrite historical receipts. `productId` is
+/// optional so a deleted product does not erase order history (SetNull).
+model OrderItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  orderId   String   @map("order_id") @db.Uuid
+  productId String?  @map("product_id") @db.Uuid
+  quantity  Int
+  price     Decimal  @db.Decimal(10, 2) // unit price snapshot
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  /// A given product appears at most once per order (quantity is the count).
+  /// Postgres allows multiple NULLs, so orders with unknown products coexist.
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+/// "Contact us" form submissions.
+model ContactMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
+// ===========================================================================
+// Additions applied via migration SQL (Prisma has no CHECK constraints):
+//
+//   ALTER TABLE "products"      ADD CONSTRAINT "products_price_check"
+//                               CHECK ("price" >= 0);
+//   ALTER TABLE "order_items"   ADD CONSTRAINT "order_items_quantity_check"
+//                               CHECK ("quantity" > 0);
+//   ALTER TABLE "order_items"   ADD CONSTRAINT "order_items_price_check"
+//                               CHECK ("price" >= 0);
+//   ALTER TABLE "orders"        ADD CONSTRAINT "orders_total_price_check"
+//                               CHECK ("total_price" >= 0);
+//
+// The same rules are enforced in the API layer (validators) before any write.
+// ===========================================================================

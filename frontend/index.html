@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Bean Café — Home</title>
+    <meta
+      name="description"
+      content="Golden Bean Café — specialty coffee, slow days and warm corners."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-cup" aria-hidden="true">☕</span>
+          <span class="brand-name">Golden Bean</span>
+        </a>
+        <button
+          class="nav-toggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+        <nav class="site-nav" id="site-nav">
+          <a class="nav-link active" href="index.html">Home</a>
+          <a class="nav-link" href="menu.html">Menu</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <canvas
+          class="hero-canvas"
+          data-beans-canvas
+          aria-hidden="true"
+        ></canvas>
+        <div class="container">
+          <div class="hero-content">
+            <p class="hero-kicker">Roasted · Brewed · Served with love</p>
+            <h1>Where every cup <span>tells a story</span></h1>
+            <p class="sub">
+              Single-origin beans, slow mornings and the smell of fresh espresso
+              drifting through the room. Come sit a while — the kettle is
+              already on.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="menu.html">Browse the menu</a>
+              <a class="btn btn-outline" href="about.html">Our story</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head centered">
+            <p class="section-label">What we do</p>
+            <h2>Coffee made the slow way</h2>
+            <p>
+              No shortcuts. Every drink starts with beans we can name and ends
+              with a cup we are proud of.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">🌱</div>
+              <h3>Ethically sourced</h3>
+              <p>
+                Direct relationships with growers in Ethiopia, Colombia and
+                Sumatra.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">🔥</div>
+              <h3>Roasted on site</h3>
+              <p>
+                Small batches, every Tuesday and Friday, roasted to a curve we
+                tune by hand.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">🥐</div>
+              <h3>Baked from scratch</h3>
+              <p>
+                Pastries laminated and proofed every morning — flour dust and
+                butter required.
+              </p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">🛋️</div>
+              <h3>A place to stay</h3>
+              <p>
+                Warm corners, big windows, and never a hurry to clear your
+                table.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="container">
+          <h2>Hungry already?</h2>
+          <p>See what's pouring today — the menu is always fresh.</p>
+          <a class="btn btn-gold" href="menu.html">View the menu</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>Golden Bean Café</h4>
+            <p>Warm coffee, warm corners, and conversation since 2016.</p>
+          </div>
+          <div>
+            <h4>Find us</h4>
+            <ul>
+              <li>12 Roasters Lane, Old Town</li>
+              <li>hello@goldenbean.cafe</li>
+              <li>+1 (555) 013-3388</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Hours</h4>
+            <ul>
+              <li>Mon – Fri · 7:00 – 19:00</li>
+              <li>Sat – Sun · 8:00 – 20:00</li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-bottom">
+          © 2026 Golden Bean Café. Crafted with ☕ and care.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/beans.js"></script>
+  </body>
+</html>
